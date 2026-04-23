@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feedback – Ria's Nail Do</title>
+  <meta name="description" content="Share your experience at Ria's Nail Do. We love hearing from our clients!" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <style>
+    .star-rating { display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:4px; }
+    .star-rating input { display:none; }
+    .star-rating label { font-size:2rem; color:#ccc; cursor:pointer; transition:color .15s; }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label { color: var(--accent); }
+    .feedback-success { display:none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Ria's Corner <span class="logo-dot ms-2"></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div id="navMenu" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="feedback.html">Feedback</a></li>
+        </ul>
+        <div class="d-flex ms-lg-3 align-items-center gap-2">
+          <button id="themeToggle" class="btn btn-outline-light btn-sm" title="Light/Dark Mode"><i class="bi bi-moon-stars"></i></button>
+          <input id="accentPicker" type="color" class="form-control form-control-color" title="Pick brand color" value="#ff4081" />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="text-center mb-5">
+      <h1 class="section-title">Share Your Experience</h1>
+      <p class="text-muted lead">Your feedback helps us grow and improve. We'd love to hear what you think!</p>
+    </div>
+
+    <!-- Success message (shown after submit) -->
+    <div class="alert alert-success text-center feedback-success" id="feedbackSuccess" role="alert">
+      <i class="bi bi-check-circle-fill fs-3 text-success d-block mb-2"></i>
+      <strong>Thank you for your feedback!</strong> We truly appreciate you taking the time to share your thoughts.
+      <br><a href="index.html" class="btn btn-sm btn-outline-success mt-2">Back to Home</a>
+    </div>
+
+    <div class="row justify-content-center" id="feedbackFormWrapper">
+      <div class="col-lg-7">
+        <form id="feedbackForm" class="card shadow-sm p-4" novalidate>
+          <div class="row g-3">
+
+            <!-- Name -->
+            <div class="col-md-6">
+              <label for="fbName" class="form-label">Your Name <span class="text-accent">*</span></label>
+              <input id="fbName" name="name" class="form-control" required placeholder="e.g. Boitumelo" />
+            </div>
+
+            <!-- Phone (optional) -->
+            <div class="col-md-6">
+              <label for="fbPhone" class="form-label">Phone <span class="text-muted">(optional)</span></label>
+              <input id="fbPhone" name="phone" type="tel" class="form-control" placeholder="+267 7X XXX XXX" />
+            </div>
+
+            <!-- Service received -->
+            <div class="col-md-6">
+              <label for="fbService" class="form-label">Service Received <span class="text-accent">*</span></label>
+              <select id="fbService" name="service" class="form-select" required>
+                <option value="">Select a service...</option>
+                <option>Gel on Tips</option>
+                <option>Gel on Naturals</option>
+                <option>Polygel</option>
+                <option>Soak Off</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <!-- Visit date -->
+            <div class="col-md-6">
+              <label for="fbDate" class="form-label">Date of Visit</label>
+              <input id="fbDate" name="visitDate" type="date" class="form-control" />
+            </div>
+
+            <!-- Star rating -->
+            <div class="col-12">
+              <label class="form-label d-block">Overall Rating <span class="text-accent">*</span></label>
+              <div class="star-rating" role="group" aria-label="Star rating">
+                <input type="radio" id="star5" name="rating" value="5" required /><label for="star5" title="5 stars – Excellent"><i class="bi bi-star-fill"></i></label>
+                <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars – Good"><i class="bi bi-star-fill"></i></label>
+                <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars – Average"><i class="bi bi-star-fill"></i></label>
+                <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars – Poor"><i class="bi bi-star-fill"></i></label>
+                <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star – Very Poor"><i class="bi bi-star-fill"></i></label>
+              </div>
+              <small class="text-muted">Tap the stars to rate your experience.</small>
+            </div>
+
+            <!-- What did you love? -->
+            <div class="col-12">
+              <label for="fbLoved" class="form-label">What did you love most?</label>
+              <div class="d-flex flex-wrap gap-2 mb-2" id="loveChips">
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Quality">Quality</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Friendly Staff">Friendly Staff</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Nail Design">Nail Design</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Pricing">Pricing</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Speed">Speed</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary chip-btn" data-value="Hygiene">Hygiene</button>
+              </div>
+              <input type="hidden" id="fbLoved" name="loved" />
+            </div>
+
+            <!-- Comments -->
+            <div class="col-12">
+              <label for="fbComments" class="form-label">Additional Comments <span class="text-accent">*</span></label>
+              <textarea id="fbComments" name="comments" class="form-control" rows="4" required placeholder="Tell us about your experience..."></textarea>
+            </div>
+
+            <!-- Would recommend -->
+            <div class="col-12">
+              <label class="form-label d-block">Would you recommend Ria's Nail Do to a friend?</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recYes" value="Yes" checked />
+                  <label class="form-check-label" for="recYes">Yes, definitely!</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recMaybe" value="Maybe" />
+                  <label class="form-check-label" for="recMaybe">Maybe</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="recommend" id="recNo" value="No" />
+                  <label class="form-check-label" for="recNo">Not yet</label>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row -->
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button id="fbEmailSubmit" type="button" class="btn btn-accent">
+              <i class="bi bi-envelope-paper"></i> Submit via Email
+            </button>
+            <button id="fbWaSubmit" type="button" class="btn btn-success">
+              <i class="bi bi-whatsapp"></i> Submit via WhatsApp
+            </button>
+          </div>
+          <small class="text-muted d-block mt-2">Your feedback is sent directly to Ria — it means the world to us!</small>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer mt-5 py-4 bg-dark text-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>© 2025 Ria's Corner • All Rights Reserved</div>
+      <div class="socials">
+        <a class="text-white me-3" href="https://www.instagram.com/mariaodirile/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a class="text-white me-3" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a class="text-white" href="https://wa.me/26775496530" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="btn btn-success position-fixed bottom-0 end-0 m-3 rounded-circle d-flex align-items-center justify-content-center"
+     style="width:56px;height:56px;"
+     href="https://wa.me/26775496530?text=Hi%20Ria%2C%20I%27d%20like%20to%20book%20an%20appointment."
+     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp fs-4 text-white"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    // Chip toggle
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('btn-outline-secondary');
+        btn.classList.toggle('btn-accent');
+        const selected = [...document.querySelectorAll('.chip-btn.btn-accent')].map(b => b.dataset.value);
+        document.getElementById('fbLoved').value = selected.join(', ');
+      });
+    });
+
+    function buildFeedbackMessage() {
+      const f = document.getElementById('feedbackForm');
+      const rating = f.elements['rating'] ? f.elements['rating'].value : '-';
+      const stars = '★'.repeat(+rating || 0) + '☆'.repeat(5 - (+rating || 0));
+      return [
+        `Feedback – Ria's Nail Do`,
+        `Name: ${f.elements['name'].value}`,
+        `Phone: ${f.elements['phone'].value || '-'}`,
+        `Service: ${f.elements['service'].value}`,
+        `Visit Date: ${f.elements['visitDate'].value || '-'}`,
+        `Rating: ${stars} (${rating}/5)`,
+        `Loved: ${f.elements['loved'].value || '-'}`,
+        `Recommend: ${f.elements['recommend'].value}`,
+        `Comments: ${f.elements['comments'].value}`,
+      ].join('\n');
+    }
+
+    document.getElementById('fbEmailSubmit').addEventListener('click', () => {
+      const f = document.getElementById('feedbackForm');
+      if (!f.reportValidity()) return;
+      const body = encodeURIComponent(buildFeedbackMessage());
+      const sub = encodeURIComponent("Client Feedback – Ria's Nail Do");
+      location.href = `mailto:mariaOD158@outlook.com?subject=${sub}&body=${body}`;
+      showSuccess();
+    });
+
+    document.getElementById('fbWaSubmit').addEventListener('click', () => {
+      const f = document.getElementById('feedbackForm');
+      if (!f.reportValidity()) return;
+      const msg = encodeURIComponent(buildFeedbackMessage());
+      window.open(`https://wa.me/26775496530?text=${msg}`, '_blank');
+      showSuccess();
+    });
+
+    function showSuccess() {
+      document.getElementById('feedbackFormWrapper').style.display = 'none';
+      document.getElementById('feedbackSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
